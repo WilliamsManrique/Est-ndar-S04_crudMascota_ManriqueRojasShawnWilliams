@@ -1,0 +1,45 @@
+<div class="container">
+  <h2>🐶 Gestión de Mascotas</h2>
+
+  <p class="contador">Total: {{ mascotas.length }}</p>
+
+  <form (ngSubmit)="guardar()" class="formulario">
+    <input type="text" [(ngModel)]="nuevaMascota.nombre" name="nombre" placeholder="Nombre" required>
+    <input type="text" [(ngModel)]="nuevaMascota.especie" name="especie" placeholder="Especie" required>
+    <input type="number" [(ngModel)]="nuevaMascota.edad" name="edad" placeholder="Edad" required>
+
+    <button type="submit" class="btn guardar">
+      {{ editando ? 'Actualizar' : 'Agregar' }}
+    </button>
+
+    <button type="button" class="btn cancelar" (click)="limpiar()" *ngIf="editando">
+      Cancelar
+    </button>
+  </form>
+
+  <table class="tabla">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Especie</th>
+        <th>Edad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of mascotas; trackBy: trackById">
+        <td>{{ m.nombre }}</td>
+        <td>{{ m.especie }}</td>
+        <td>{{ m.edad }}</td>
+        <td class="acciones">
+          <button class="btn editar" (click)="editar(m)" title="Editar">🔄</button>
+          <button class="btn eliminar" (click)="eliminar(m.id)" title="Eliminar">🟢</button>
+          <button class="btn detalle" (click)="verDetalle(m)" title="Ver más">🟡</button>
+        </td>
+      </tr>
+      <tr *ngIf="mascotas.length === 0">
+        <td colspan="4" class="vacio">No hay mascotas registradas</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
